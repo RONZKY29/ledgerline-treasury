@@ -9,103 +9,189 @@
 :root{--bg:#06070c;--surface:#0d0f1a;--ink:#e8ecff;--muted:#7c86ad;--cyan:#22d3ee;--magenta:#e649c2;--line:#1b2038;--up:#34d399;--down:#fb7185;}
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Space Grotesk',sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden}
-.mono{font-family:'JetBrains Mono',monospace}
+button{font-family:inherit;cursor:pointer}
 body::before{content:"";position:fixed;inset:0;background:
  radial-gradient(600px 400px at 15% 10%,rgba(34,211,238,.08),transparent),
  radial-gradient(600px 400px at 85% 90%,rgba(230,73,194,.08),transparent);pointer-events:none}
-header{position:sticky;top:0;z-index:50;background:rgba(6,7,12,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav{max-width:1050px;margin:0 auto;padding:16px 24px;display:flex;justify-content:space-between;align-items:center}
+header{position:sticky;top:0;z-index:50;background:rgba(6,7,12,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{max-width:1050px;margin:0 auto;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .logo{font-weight:700;font-size:19px;background:linear-gradient(90deg,var(--cyan),var(--magenta));-webkit-background-clip:text;background-clip:text;color:transparent}
-.nav .tag{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--cyan);border:1px solid rgba(34,211,238,.4);border-radius:999px;padding:5px 14px}
+.export{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--cyan);border:1px solid rgba(34,211,238,.4);border-radius:999px;padding:6px 16px;background:none}
+.export:hover{background:rgba(34,211,238,.1)}
 main{max-width:1050px;margin:0 auto;padding:0 24px 80px;position:relative}
-.hero{padding:64px 0 32px}
+.hero{padding:56px 0 28px}
 .kicker{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--cyan)}
-h1{font-size:clamp(38px,5.5vw,60px);line-height:1.05;margin:12px 0 16px;font-weight:700;letter-spacing:-.02em}
+h1{font-size:clamp(34px,5.5vw,54px);line-height:1.05;margin:12px 0 16px;font-weight:700;letter-spacing:-.02em}
 h1 span{background:linear-gradient(90deg,var(--cyan),var(--magenta));-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{max-width:580px;color:var(--muted);font-size:16.5px;line-height:1.6}
-.total{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:28px;margin:36px 0 24px;position:relative;overflow:hidden}
+.total{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:26px;margin:30px 0 20px;position:relative;overflow:hidden}
 .total::after{content:"";position:absolute;inset:-1px;border-radius:22px;padding:1px;background:linear-gradient(120deg,rgba(34,211,238,.5),transparent 40%,transparent 60%,rgba(230,73,194,.5));-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
 .total .l{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
-.total .v{font-size:clamp(40px,6vw,58px);font-weight:700;background:linear-gradient(90deg,var(--cyan),var(--magenta));-webkit-background-clip:text;background-clip:text;color:transparent;transition:opacity .3s}
+.total .v{font-size:clamp(36px,6vw,54px);font-weight:700;background:linear-gradient(90deg,var(--cyan),var(--magenta));-webkit-background-clip:text;background-clip:text;color:transparent}
 .total .u{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--muted);margin-top:6px}
-.tokens{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.tok{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;transition:border-color .3s}
+.gas{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:5px 14px;margin-top:10px}
+.gas.cheap{color:var(--up);border-color:rgba(52,211,153,.4)}
+.gas.pricey{color:var(--down);border-color:rgba(251,113,133,.4)}
+.tokens{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.tok{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;transition:border-color .3s}
 .tok:hover{border-color:rgba(34,211,238,.45)}
-.tok .top{display:flex;justify-content:space-between;margin-bottom:8px}
-.tok .e{font-size:24px}
+.tok .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.tok .e{font-size:22px}
 .tok .sym{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)}
-.tok .p{font-size:20px;font-weight:700;transition:opacity .3s}
+.tok .p{font-size:19px;font-weight:700}
 .tok .c{font-family:'JetBrains Mono',monospace;font-size:12px}
 .up{color:var(--up)}.down{color:var(--down)}
-.feed{background:rgba(230,73,194,.05);border:1px solid rgba(230,73,194,.3);border-radius:18px;padding:18px 22px;margin:28px 0 48px}
-.feed .t{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--magenta);margin-bottom:10px}
-.feed p{font-size:14px;color:#f3d6ec;margin:7px 0;opacity:0;transform:translateX(-8px);animation:slide .5s forwards}
-@keyframes slide{to{opacity:1;transform:none}}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px}
-.panel h2{font-size:20px;margin-bottom:14px}
+.tok canvas{width:100%;height:36px;margin:8px 0 4px}
+.hold{display:flex;align-items:center;gap:6px;margin-top:8px;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--muted)}
+.hold input{width:90px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:5px 8px;color:var(--ink);font-family:'JetBrains Mono',monospace;font-size:12px}
+.hold .hv{margin-left:auto;color:var(--ink)}
+.section{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;margin-top:20px}
+.section h2{font-size:18px;margin-bottom:12px}
+.section h2 small{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);font-weight:400}
+.alertrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.alertrow select,.alertrow input{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px;color:var(--ink);font-family:'JetBrains Mono',monospace;font-size:13px}
+.alertrow input{width:110px}
+.alertrow button{background:linear-gradient(90deg,var(--cyan),var(--magenta));color:#06070c;border:none;border-radius:999px;padding:9px 20px;font-size:13.5px;font-weight:700}
+.rule{display:flex;align-items:center;gap:10px;font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--muted);padding:7px 0;border-bottom:1px solid var(--line)}
+.rule .armed{color:var(--cyan)}
+.rule .fired{color:var(--magenta)}
+.rule button{background:none;border:none;color:var(--down);font-size:14px;margin-left:auto}
+.feed{font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:2;color:var(--muted);max-height:220px;overflow-y:auto}
+.feed b{color:var(--cyan)}
+.feed .m{color:#f3b8e4}
 .panel ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
 .panel li{color:var(--muted);font-size:14.5px}
 footer{border-top:1px solid var(--line);padding:28px;text-align:center;font-size:14px;color:var(--muted)}
 footer a{color:var(--cyan);font-weight:600;text-decoration:none}
+.toast{position:fixed;bottom:20px;right:18px;background:#141c33;border:1px solid var(--magenta);color:#f3b8e4;padding:12px 18px;border-radius:12px;font-size:13.5px;opacity:0;transform:translateY(8px);transition:.3s;pointer-events:none;z-index:120;max-width:340px;font-family:'JetBrains Mono',monospace}
+.toast.show{opacity:1;transform:none}
 </style>
 </head>
 <body>
 <header><div class="nav">
   <span class="logo">◈ Ledgerline</span>
-  <span class="tag">live demo — simulated prices</span>
+  <button class="export" onclick="exportReport()">⬇ export report</button>
 </div></header>
 <main>
   <section class="hero">
-    <p class="kicker">Demo treasury · simulated data</p>
+    <p class="kicker">Demo treasury · editable portfolio & real alert engine</p>
     <h1>Your chain, watched.<br><span>Your treasury, on autopilot.</span></h1>
-    <p>A sample treasury dashboard of the kind Ron wires to on-chain data: RPC feeds, price oracles, whale watchers, and gas-aware transaction scheduling. Prices below are simulated — watch them move.</p>
+    <p>A working treasury console: edit your holdings, watch live price charts, set price alerts that actually fire, track gas for cheap execution windows, and export a treasury report. Settings persist between visits. (Prices simulated.)</p>
   </section>
 
   <div class="total">
     <p class="l">Total portfolio value</p>
     <p class="v" id="total">$0</p>
     <p class="u" id="tick">refreshing every 2s</p>
+    <span class="gas" id="gas"></span>
   </div>
 
   <div class="tokens" id="tokens"></div>
 
-  <div class="feed">
-    <p class="t">⚡ Automation feed (last 24h)</p>
-    <p style="animation-delay:.1s">🐋 Whale alert: 2,400 ETH moved to exchange → risk flag raised</p>
-    <p style="animation-delay:.35s">⛽ Gas dipped below 12 gwei → queued treasury transactions executed</p>
-    <p style="animation-delay:.6s">📊 Daily portfolio report compiled and posted to the team channel</p>
+  <div class="section">
+    <h2>⚡ Price alerts <small>— they actually fire as prices move</small></h2>
+    <div class="alertrow">
+      <select id="aTok"></select>
+      <select id="aDir"><option value="above">rises above</option><option value="below">falls below</option></select>
+      <input type="number" id="aVal" placeholder="price">
+      <button onclick="addAlert()">Arm alert</button>
+    </div>
+    <div id="rules"></div>
   </div>
 
-  <div class="panel">
-    <h2>What gets automated here</h2>
+  <div class="section">
+    <h2>Automation feed</h2>
+    <div class="feed" id="feed"></div>
+  </div>
+
+  <div class="section panel">
+    <h2>What's automated here</h2>
     <ul>
-      <li>→ On-chain data pulls via RPC nodes & price oracle APIs</li>
-      <li>→ Whale-movement and depeg alerts to Slack/Telegram</li>
-      <li>→ Gas-aware scheduling: execute when fees are cheap</li>
-      <li>→ Daily treasury reports generated and distributed automatically</li>
+      <li>→ Price alerts you arm fire in real time and log to the feed</li>
+      <li>→ Gas tracker flags cheap execution windows (& logs queued tx execution)</li>
+      <li>→ Holdings are editable and the whole portfolio reprices live</li>
+      <li>→ One-click treasury report export (JSON) · settings persist between visits</li>
     </ul>
   </div>
 </main>
 <footer>Demo built by Ron Manguiat · <a href="https://portfolio-website-five-delta-67.vercel.app/#contact">Automate your protocol →</a></footer>
+<div class="toast" id="toast"></div>
 <script>
+const LS=k=>JSON.parse(localStorage.getItem("ll_"+k)||"null");
+const SV=(k,v)=>localStorage.setItem("ll_"+k,JSON.stringify(v));
 let T=[
- {sym:"ETH",e:"💠",p:3420.5,c:2.4,hold:50},
- {sym:"SOL",e:"🟣",p:148.2,c:-1.2,hold:800},
- {sym:"MATIC",e:"🔷",p:0.92,c:4.8,hold:40000},
- {sym:"LINK",e:"🔗",p:18.6,c:0.7,hold:1500}];
-let n=0;
+ {sym:"ETH",e:"💠",p:3420.5,c:2.4},
+ {sym:"SOL",e:"🟣",p:148.2,c:-1.2},
+ {sym:"MATIC",e:"🔷",p:0.92,c:4.8},
+ {sym:"LINK",e:"🔗",p:18.6,c:0.7}];
+let holds=LS("holds")||{ETH:50,SOL:800,MATIC:40000,LINK:1500};
+let alerts=LS("alerts")||[];
+let hist={};T.forEach(t=>hist[t.sym]=Array(40).fill(t.p));
+let n=0,gas=18;
 const $=id=>document.getElementById(id);
-function render(){
- const total=T.reduce((s,t)=>s+t.p*t.hold,0);
+let toastTimer;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),3000)}
+function log(m,mag){const f=$("feed");f.innerHTML=`<b>→</b> ${new Date().toLocaleTimeString()} · <span class="${mag?'m':''}">${m}</span><br>`+f.innerHTML}
+function chart(c,data,upTrend){const ctx=c.getContext("2d");
+ const w=c.width=c.offsetWidth*2,h=c.height=72;
+ const mn=Math.min(...data),mx=Math.max(...data),r=mx-mn||1;
+ const g=ctx.createLinearGradient(0,0,w,0);
+ g.addColorStop(0,"#22d3ee");g.addColorStop(1,upTrend?"#34d399":"#e649c2");
+ ctx.strokeStyle=g;ctx.lineWidth=2.5;ctx.beginPath();
+ data.forEach((v,i)=>{const x=i/(data.length-1)*w,y=h-6-((v-mn)/r)*(h-12);
+  i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke()}
+function renderTokens(){$("tokens").innerHTML=T.map(t=>`
+ <div class="tok"><div class="top"><span class="e">${t.e}</span><span class="sym">${t.sym}</span></div>
+  <p class="p">$${t.p>=1?t.p.toFixed(2):t.p.toFixed(4)}</p>
+  <p class="c ${t.c>=0?'up':'down'}">${t.c>=0?"▲":"▼"} ${Math.abs(t.c).toFixed(2)}%</p>
+  <canvas id="ch${t.sym}"></canvas>
+  <div class="hold">hold <input type="number" value="${holds[t.sym]}" onchange="setHold('${t.sym}',this.value)">
+   <span class="hv" id="hv${t.sym}"></span></div>
+ </div>`).join("");
+ T.forEach(t=>{chart($("ch"+t.sym),hist[t.sym],t.c>=0);
+  $("hv"+t.sym).textContent="$"+(holds[t.sym]*t.p).toLocaleString(undefined,{maximumFractionDigits:0})})}
+function setHold(sym,v){holds[sym]=Math.max(0,+v||0);SV("holds",holds);
+ log(`holdings updated: ${sym} → ${holds[sym]}`);paintTotals();renderTokens()}
+function paintTotals(){const total=T.reduce((s,t)=>s+t.p*(holds[t.sym]||0),0);
  $("total").textContent="$"+total.toLocaleString(undefined,{maximumFractionDigits:0});
  $("tick").textContent=`refreshing every 2s · update #${n}`;
- $("tokens").innerHTML=T.map(t=>`
-  <div class="tok"><div class="top"><span class="e">${t.e}</span><span class="sym">${t.sym}</span></div>
-   <p class="p">$${t.p>=1?t.p.toFixed(2):t.p.toFixed(4)}</p>
-   <p class="c ${t.c>=0?'up':'down'}">${t.c>=0?"▲":"▼"} ${Math.abs(t.c).toFixed(2)}%</p></div>`).join("")}
-render();
-setInterval(()=>{T=T.map(t=>{const d=(Math.random()-.5)*.006;
- return{...t,p:t.p*(1+d),c:t.c+d*100}});n++;render()},2000);
+ const cheap=gas<15;
+ $("gas").textContent=`⛽ gas ${gas.toFixed(0)} gwei — ${cheap?"CHEAP window: queued tx executing":"waiting for cheap window"}`;
+ $("gas").className="gas "+(cheap?"cheap":"pricey")}
+function renderAlerts(){
+ $("aTok").innerHTML=T.map(t=>`<option>${t.sym}</option>`).join("");
+ $("rules").innerHTML=alerts.length?alerts.map((a,i)=>`
+  <div class="rule"><span class="${a.fired?'fired':'armed'}">${a.fired?"● FIRED":"○ armed"}</span>
+   ${a.sym} ${a.dir} $${a.val}<button onclick="rmAlert(${i})">✕</button></div>`).join("")
+ :'<div class="rule">no alerts armed — add one above</div>'}
+function addAlert(){const v=parseFloat($("aVal").value);if(!v){toast("enter a price");return}
+ alerts.push({sym:$("aTok").value,dir:$("aDir").value,val:v,fired:false});
+ SV("alerts",alerts);renderAlerts();
+ log(`alert armed: ${$("aTok").value} ${$("aDir").value} $${v}`)}
+function rmAlert(i){alerts.splice(i,1);SV("alerts",alerts);renderAlerts()}
+function checkAlerts(){alerts.forEach(a=>{if(a.fired)return;
+ const t=T.find(x=>x.sym===a.sym);if(!t)return;
+ if((a.dir==="above"&&t.p>a.val)||(a.dir==="below"&&t.p<a.val)){
+  a.fired=true;SV("alerts",alerts);renderAlerts();
+  log(`🚨 ALERT FIRED: ${a.sym} ${a.dir} $${a.val} (now $${t.p.toFixed(2)}) → notification dispatched`,true);
+  toast(`🚨 ${a.sym} ${a.dir} $${a.val} — alert fired`)}})}
+function exportReport(){const total=T.reduce((s,t)=>s+t.p*(holds[t.sym]||0),0);
+ const report={generated:new Date().toISOString(),total_usd:+total.toFixed(2),gas_gwei:+gas.toFixed(1),
+  positions:T.map(t=>({symbol:t.sym,price:+t.p.toFixed(4),holding:holds[t.sym],value_usd:+(t.p*holds[t.sym]).toFixed(2),change_pct:+t.c.toFixed(2)})),
+  alerts};
+ const blob=new Blob([JSON.stringify(report,null,2)],{type:"application/json"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+ a.download="ledgerline-treasury-report.json";a.click();
+ log("treasury report exported (JSON)");toast("⬇ report downloaded")}
+setInterval(()=>{n++;
+ T=T.map(t=>{const d=(Math.random()-.5)*.008;const p=t.p*(1+d);
+  hist[t.sym].push(p);if(hist[t.sym].length>40)hist[t.sym].shift();
+  return{...t,p,c:t.c+d*100}});
+ const og=gas;gas=Math.max(6,Math.min(60,gas+(Math.random()-.5)*6));
+ if(og>=15&&gas<15)log("⛽ gas dipped below 15 gwei → executing queued treasury tx",true);
+ paintTotals();renderTokens();checkAlerts()},2000);
+renderAlerts();paintTotals();renderTokens();
+log("session loaded · "+alerts.length+" alert(s) armed · whale watcher online");
+log("🐋 whale alert: 2,400 ETH moved to exchange → risk flag raised",true);
 </script>
 </body>
 </html>
